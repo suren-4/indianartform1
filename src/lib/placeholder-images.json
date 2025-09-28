@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "harappan-seal",
+      "description": "A steatite seal from the Indus Valley Civilization",
+      "imageUrl": "https://images.unsplash.com/photo-1673109264793-87c34bdfd6b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhbmNpZW50JTIwc2VhbHxlbnwwfHx8fDE3NTkwMzYxMTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ancient seal"
+    },
+    {
+      "id": "ashoka-pillar",
+      "description": "The Lion Capital of Ashoka from Sarnath",
+      "imageUrl": "https://images.unsplash.com/photo-1678790198284-bca8a93d6418?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RvbmUlMjBwaWxsYXJ8ZW58MHx8fHwxNzU5MDM2MTE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stone pillar"
+    },
+    {
+      "id": "nataraja-statue",
+      "description": "A Chola dynasty bronze statue of Shiva as Nataraja",
+      "imageUrl": "https://images.unsplash.com/photo-1673707180677-6e3605339daa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicm9uemUlMjBzdGF0dWV8ZW58MHx8fHwxNzU4OTc1NzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bronze statue"
+    },
+    {
+      "id": "taj-mahal",
+      "description": "The Taj Mahal, an ivory-white marble mausoleum",
+      "imageUrl": "https://images.unsplash.com/photo-1696887484490-715e7eb0e682?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3aGl0ZSUyMG1hdXNvbGV1bXxlbnwwfHx8fDE3NTkwNzQ1OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white mausoleum"
+    },
+    {
+      "id": "ajanta-painting",
+      "description": "A mural painting from the Ajanta Caves",
+      "imageUrl": "https://images.unsplash.com/photo-1733633324950-1d3e3279fce3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXZlJTIwcGFpbnRpbmd8ZW58MHx8fHwxNzU4OTc1NzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cave painting"
+    },
+    {
+      "id": "qutub-minar",
+      "description": "The Qutub Minar, a minaret and 'victory tower' in Delhi",
+      "imageUrl": "https://images.unsplash.com/photo-1579699091660-1e0ee04719a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0YWxsJTIwdG93ZXJ8ZW58MHx8fHwxNzU5MDc0NTk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tall tower"
+    },
+    {
+      "id": "konark-wheel",
+      "description": "A stone carved wheel from the Konark Sun Temple",
+      "imageUrl": "https://images.unsplash.com/photo-1605973599239-174a13fe8510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdG9uZSUyMHdoZWVsfGVufDB8fHx8MTc1OTA3NDU5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stone wheel"
+    }
+  ]
 }
