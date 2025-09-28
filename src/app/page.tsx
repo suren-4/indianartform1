@@ -4,9 +4,8 @@ import { useState } from 'react';
 import type { Artifact, Period } from '@/lib/types';
 import Header from './components/header';
 import Timeline from './components/timeline';
-import AddArtifactDialog from './components/add-artifact-dialog';
 import ArtifactDetailDialog from './components/artifact-detail-dialog';
-import { Palette } from 'lucide-react';
+import { initialArtifacts } from '@/lib/initial-artifacts';
 
 const historicalPeriods: Period[] = [
   { name: "Indus Valley Civilization", year: "3300-1300 BCE" },
@@ -20,22 +19,13 @@ const historicalPeriods: Period[] = [
 ];
 
 export default function Home() {
-  const [artifacts, setArtifacts] = useState<Artifact[]>([]);
-  const [isAddDialogOpen, setAddDialogOpen] = useState(false);
+  const [artifacts, setArtifacts] = useState<Artifact[]>(initialArtifacts.sort((a, b) => {
+    const periodAIndex = historicalPeriods.findIndex(p => p.name === a.period);
+    const periodBIndex = historicalPeriods.findIndex(p => p.name === b.period);
+    return periodAIndex - periodBIndex;
+  }));
   const [isDetailDialogOpen, setDetailDialogOpen] = useState(false);
   const [selectedArtifact, setSelectedArtifact] = useState<Artifact | null>(null);
-
-  const handleAddArtifact = () => {
-    setAddDialogOpen(true);
-  };
-
-  const handleArtifactAdded = (newArtifact: Artifact) => {
-    setArtifacts(prev => [...prev, newArtifact].sort((a, b) => {
-      const periodAIndex = historicalPeriods.findIndex(p => p.name === a.period);
-      const periodBIndex = historicalPeriods.findIndex(p => p.name === b.period);
-      return periodAIndex - periodBIndex;
-    }));
-  };
 
   const handleArtifactClick = (artifact: Artifact) => {
     setSelectedArtifact(artifact);
@@ -44,31 +34,14 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <Header onAddArtifact={handleAddArtifact} />
+      <Header />
       <main className="flex-1 flex flex-col">
-        {artifacts.length > 0 ? (
-          <Timeline
-            periods={historicalPeriods}
-            artifacts={artifacts}
-            onArtifactClick={handleArtifactClick}
-          />
-        ) : (
-          <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
-            <Palette className="w-24 h-24 text-primary/80 mb-6" />
-            <h2 className="text-4xl font-bold font-headline text-primary">Welcome to ChronoArte</h2>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Your interactive journey through Indian art history begins here. Add your first artifact to populate the timeline.
-            </p>
-          </div>
-        )}
+        <Timeline
+          periods={historicalPeriods}
+          artifacts={artifacts}
+          onArtifactClick={handleArtifactClick}
+        />
       </main>
-
-      <AddArtifactDialog
-        isOpen={isAddDialogOpen}
-        onOpenChange={setAddDialogOpen}
-        onArtifactAdded={handleArtifactAdded}
-        periods={historicalPeriods}
-      />
 
       <ArtifactDetailDialog
         artifact={selectedArtifact}
