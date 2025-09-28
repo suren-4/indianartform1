@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { addArtifactAction } from '@/app/actions';
 import type { Artifact, Period } from '@/lib/types';
@@ -35,6 +35,13 @@ export default function AddArtifactDialog({ isOpen, onOpenChange, onArtifactAdde
   const [state, formAction] = useFormState(addArtifactAction, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
+  const [id, setId] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setId(crypto.randomUUID());
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (state.message && state.errors) {
@@ -66,6 +73,7 @@ export default function AddArtifactDialog({ isOpen, onOpenChange, onArtifactAdde
           </DialogDescription>
         </DialogHeader>
         <form ref={formRef} action={formAction} className="grid gap-4 py-4">
+          <input type="hidden" name="id" value={id} />
           <div className="grid gap-2">
             <Label htmlFor="artifactName">Artifact Name</Label>
             <Input id="artifactName" name="artifactName" placeholder="e.g., Dancing Girl of Mohenjo-Daro" required />

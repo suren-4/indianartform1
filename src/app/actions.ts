@@ -9,6 +9,7 @@ const addArtifactSchema = z.object({
   artifactName: z.string().min(3, 'Artifact name must be at least 3 characters.'),
   period: z.string().min(1, 'Please select a period.'),
   origin: z.string().min(3, 'Origin must be at least 3 characters.'),
+  id: z.string(),
 });
 
 type FormState = {
@@ -27,6 +28,7 @@ export async function addArtifactAction(prevState: FormState, formData: FormData
       artifactName: formData.get('artifactName'),
       period: formData.get('period'),
       origin: formData.get('origin'),
+      id: formData.get('id'),
     });
 
     if (!validatedFields.success) {
@@ -37,7 +39,7 @@ export async function addArtifactAction(prevState: FormState, formData: FormData
       };
     }
 
-    const { artifactName, period, origin } = validatedFields.data;
+    const { artifactName, period, origin, id } = validatedFields.data;
 
     const aiDetails = await generateArtifactDetails({
       artifactName,
@@ -48,7 +50,7 @@ export async function addArtifactAction(prevState: FormState, formData: FormData
     const randomImage = PlaceHolderImages[Math.floor(Math.random() * PlaceHolderImages.length)];
 
     const newArtifact: Artifact = {
-      id: crypto.randomUUID(),
+      id,
       name: artifactName,
       period,
       origin,
